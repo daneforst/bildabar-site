@@ -70,23 +70,14 @@
         <div class="count-note" id="guestNote"></div>
       </div>
 
-      <div class="b-block">
+      <div class="b-block b-spirits">
         <div class="b-label">Step 2</div>
-        <h2>Your spirits</h2>
-        <p class="b-sub">These five are included in every base package.</p>
-        <div class="pick-grid">
-          <div class="pick is-included"><svg class="picon"><use href="assets/icons/sprite.svg#icon-vodka"/></svg><div class="pname">Tito's<br>Vodka</div><div class="pbadge">Included</div></div>
-          <div class="pick is-included"><svg class="picon"><use href="assets/icons/sprite.svg#icon-tequila"/></svg><div class="pname">Batanga<br>Tequila</div><div class="pbadge">Included</div></div>
-          <div class="pick is-included"><svg class="picon"><use href="assets/icons/sprite.svg#icon-gin"/></svg><div class="pname">Bombay<br>Gin</div><div class="pbadge">Included</div></div>
-          <div class="pick is-included"><svg class="picon"><use href="assets/icons/sprite.svg#icon-bourbon"/></svg><div class="pname">Old Grandad<br>Bourbon</div><div class="pbadge">Included</div></div>
-          <div class="pick is-included"><svg class="picon"><use href="assets/icons/sprite.svg#icon-rum"/></svg><div class="pname">Bacardi<br>Rum</div><div class="pbadge">Included</div></div>
-        </div>
-        <div class="toggle-card" id="premiumToggle" tabindex="0" role="checkbox" aria-checked="false">
-          <div class="tc-box"><svg><use href="assets/icons/sprite.svg#icon-check"/></svg></div>
-          <div class="tc-body">
-            <div class="row1"><h4>Upgrade to Premium Spirits</h4><span class="amt">+ $250</span></div>
-            <p>Swap the entire bar up to a top-shelf lineup across every category.</p>
-          </div>
+        <h2>Build your spirits lineup</h2>
+        <p class="b-sub">Every category below is yours to shape. Switch off anything you don't want on your bar, or upgrade any spirit to a top-shelf pour. This is your bar, not ours.</p>
+        <div class="spirit-list" id="spiritList"></div>
+        <div class="spirits-note" id="spiritsNote">
+          <span>Picking a top-shelf option anywhere adds one flat Premium Spirits upgrade, covering your whole bar.</span>
+          <span class="amt" id="spiritsNoteAmt">+ $0</span>
         </div>
       </div>
 
@@ -140,12 +131,16 @@
       <ul class="quote-lines" id="quoteLines">
         <li><b>Base Package</b><span>$999</span></li>
       </ul>
+      <div class="quote-deposit">
+        <span class="dep-label">Deposit To Reserve (50%)</span>
+        <span class="dep-amt" id="depositAmt">$500</span>
+      </div>
       <div class="quote-date" id="quoteDateDisplay">No date selected yet</div>
       <div class="quote-actions">
-        <button class="btn btn-primary btn-block" id="openRequest">Request This Quote</button>
+        <button class="btn btn-primary btn-block" id="openRequest">Reserve This Date</button>
         <a class="btn btn-ghost btn-block" href="tel:+15035550199">Call The Hotline</a>
       </div>
-      <p class="quote-note">For events over 75 guests we typically recommend a second bartender. We'll confirm exact staffing and any extra-hour pricing when we follow up.</p>
+      <p class="quote-note">For events over 75 guests we typically recommend a second bartender. We'll confirm exact staffing, your deposit link, and any extra-hour pricing when we follow up.</p>
     </aside>
   </div>
 </main>
@@ -154,21 +149,21 @@
   <div class="form-panel">
     <button class="form-close" id="closeModal" aria-label="Close">&times;</button>
     <div class="form-fields" id="formFields">
-      <h3>Request Your Quote</h3>
-      <p class="fp-sub">This opens your email app with your selections pre-filled, ready to send straight to us.</p>
+      <h3>Reserve Your Date</h3>
+      <p class="fp-sub">This opens your email app with your selections and deposit pre-filled. We'll confirm availability and send a secure payment link for your deposit.</p>
       <form id="quoteForm">
         <div class="field"><label for="fName">Name</label><input id="fName" type="text" required></div>
         <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" required></div>
-        <div class="field"><label for="fPhone">Phone</label><input id="fPhone" type="tel"></div>
+        <div class="field"><label for="fPhone">Phone (for day-of text updates)</label><input id="fPhone" type="tel"></div>
         <div class="field"><label for="formDate">Event Date</label><input id="formDate" type="text" readonly></div>
         <div class="field"><label for="formSummary">Your Selections</label><textarea id="formSummary" readonly></textarea></div>
-        <button class="btn btn-primary btn-block" type="submit">Send Request</button>
+        <button class="btn btn-primary btn-block" type="submit">Send Reservation Request</button>
       </form>
     </div>
     <div class="form-success" id="formSuccess">
       <svg><use href="assets/icons/sprite.svg#icon-check"/></svg>
       <h3>Opening your email</h3>
-      <p class="fp-sub">Your message is ready to send. For anything urgent, call the hotline at (503) 555-0199.</p>
+      <p class="fp-sub">Your message is ready to send. We'll follow up with a deposit link to lock in your date. For anything urgent, call the hotline at (503) 555-0199.</p>
     </div>
   </div>
 </div>
