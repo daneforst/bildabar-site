@@ -142,7 +142,7 @@ h1,h2,h3,h4{
   width:100%;
 }
 .nav-logo{ display:flex; align-items:center; gap:10px; }
-.nav-logo svg{ height:39px; width:auto; color:var(--ink); }
+.nav-logo svg{ height:55px; width:auto; color:var(--ink); }
 .nav-links{
   display:flex; align-items:center; gap:34px;
   font-family:var(--font-mono);
@@ -220,7 +220,7 @@ h1,h2,h3,h4{
   margin-bottom:8px;
 }
 .footer-top a:hover{ color:var(--accent); }
-.footer-logo svg{ height:45px; width:auto; color:var(--ink); margin-bottom:14px; }
+.footer-logo svg{ height:63px; width:auto; color:var(--ink); margin-bottom:14px; }
 .footer-bottom{
   display:flex; justify-content:space-between; align-items:center;
   padding-top:22px;
