@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/css/bildabar.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 <defs>
 
@@ -166,6 +167,7 @@
   <a class="btn btn-primary" href="tel:+19713737412">Call The Hotline</a>
 </div>
 
+<main id="main">
 <header>
   <div class="wrap hero">
     <div class="hero-copy">
@@ -184,6 +186,7 @@
 
 <section class="steps">
   <div class="wrap">
+    <h2 class="sr-only">How It Works</h2>
     <div class="steps-row">
       <div class="step reveal">
         <div class="num">01</div>
@@ -233,12 +236,12 @@
         <div class="incl">
           <h3>What's Included</h3>
           <ul class="incl-list">
-            <li><svg width="16" height="16"><use href="#icon-check"/></svg> <span>A licensed bartender for <b>5 hours</b></span></li>
-            <li><svg width="16" height="16"><use href="#icon-check"/></svg> <span>Full <b>setup and breakdown</b> of the mobile bar</span></li>
-            <li><svg width="16" height="16"><use href="#icon-check"/></svg> <span>Cups, napkins, and garnish covered</span></li>
-            <li><svg width="16" height="16"><use href="#icon-check"/></svg> <span><b>Five base spirits:</b> Tito's Vodka, Batanga Tequila, Bombay Gin, Old Grandad Bourbon, Bacardi Rum</span></li>
-            <li><svg width="16" height="16"><use href="#icon-check"/></svg> <span><b>Five signature cocktails:</b> Moscow Mule, Vodka Tonic, Old Fashioned, Rum &amp; Coke, Classic Martini</span></li>
-            <li><svg width="16" height="16"><use href="#icon-check"/></svg> <span>Ice provided by the client, unless arranged with us in advance</span></li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg> <span>A licensed bartender for <b>5 hours</b></span></li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg> <span>Full <b>setup and breakdown</b> of the mobile bar</span></li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg> <span>Cups, napkins, and garnish covered</span></li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg> <span><b>Five base spirits:</b> Tito's Vodka, Batanga Tequila, Bombay Gin, Old Grandad Bourbon, Bacardi Rum</span></li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg> <span><b>Five signature cocktails:</b> Moscow Mule, Vodka Tonic, Old Fashioned, Rum &amp; Coke, Classic Martini</span></li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg> <span>Ice provided by the client, unless arranged with us in advance</span></li>
           </ul>
         </div>
         <div class="addons">
@@ -301,11 +304,11 @@
         </div>
       </div>
       <div class="icon-teaser reveal">
-        <a class="cell" href="build.html" aria-label="Moscow Mule"><svg><use href="#icon-mule"/></svg></a>
-        <a class="cell" href="build.html" aria-label="Old Fashioned"><svg><use href="#icon-oldfashioned"/></svg></a>
-        <a class="cell" href="build.html" aria-label="Classic Martini"><svg><use href="#icon-martini"/></svg></a>
-        <a class="cell" href="build.html" aria-label="Vodka Tonic"><svg><use href="#icon-vodkatonic"/></svg></a>
-        <a class="cell" href="build.html" aria-label="Rum and Coke"><svg><use href="#icon-rumcoke"/></svg></a>
+        <a class="cell" href="build.html" aria-label="Moscow Mule"><svg aria-hidden="true"><use href="#icon-mule"/></svg></a>
+        <a class="cell" href="build.html" aria-label="Old Fashioned"><svg aria-hidden="true"><use href="#icon-oldfashioned"/></svg></a>
+        <a class="cell" href="build.html" aria-label="Classic Martini"><svg aria-hidden="true"><use href="#icon-martini"/></svg></a>
+        <a class="cell" href="build.html" aria-label="Vodka Tonic"><svg aria-hidden="true"><use href="#icon-vodkatonic"/></svg></a>
+        <a class="cell" href="build.html" aria-label="Rum and Coke"><svg aria-hidden="true"><use href="#icon-rumcoke"/></svg></a>
       </div>
     </div>
   </div>
@@ -322,15 +325,15 @@
       </div>
       <div class="hub-flow reveal">
         <div class="row">
-          <div class="ico"><svg><use href="#icon-poll"/></svg></div>
+          <div class="ico"><svg aria-hidden="true"><use href="#icon-poll"/></svg></div>
           <div class="tx"><b>Poll your guests</b><span>Send a quick link before the event so we know what to stock.</span></div>
         </div>
         <div class="row">
-          <div class="ico"><svg><use href="#icon-qr"/></svg></div>
+          <div class="ico"><svg aria-hidden="true"><use href="#icon-qr"/></svg></div>
           <div class="tx"><b>They scan, they order</b><span>Guests scan a code at the bar and send requests straight to us.</span></div>
         </div>
         <div class="row">
-          <div class="ico"><svg><use href="#icon-live"/></svg></div>
+          <div class="ico"><svg aria-hidden="true"><use href="#icon-live"/></svg></div>
           <div class="tx"><b>You watch it happen</b><span>We see the queue update live and keep the line moving.</span></div>
         </div>
       </div>
@@ -361,6 +364,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -386,6 +390,7 @@
     <div class="footer-bottom">
       <span>&copy; <span id="yr"></span> Bildabar Mobile Bar</span>
       <span>Portland, Oregon</span>
+      <span><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></span>
     </div>
   </div>
 </footer>

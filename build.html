@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/css/bildabar.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 <defs>
 
@@ -165,7 +166,7 @@
   <a class="btn btn-primary" href="tel:+19713737412">Call The Hotline</a>
 </div>
 
-<main>
+<main id="main">
   <div class="wrap builder-head">
     <span class="eyebrow">Build Your Bar</span>
     <h1>Set your pours.<br>See your price.</h1>
@@ -203,17 +204,18 @@
         <h2>Your cocktails</h2>
         <p class="b-sub">Our five signature builds, included in every base package.</p>
         <div class="pick-grid">
-          <div class="pick is-included"><svg class="picon"><use href="#icon-mule"/></svg><div class="pname">Moscow<br>Mule</div><div class="pbadge">Included</div></div>
-          <div class="pick is-included"><svg class="picon"><use href="#icon-vodkatonic"/></svg><div class="pname">Vodka<br>Tonic</div><div class="pbadge">Included</div></div>
-          <div class="pick is-included"><svg class="picon"><use href="#icon-oldfashioned"/></svg><div class="pname">Old<br>Fashioned</div><div class="pbadge">Included</div></div>
-          <div class="pick is-included"><svg class="picon"><use href="#icon-rumcoke"/></svg><div class="pname">Rum<br>&amp; Coke</div><div class="pbadge">Included</div></div>
-          <div class="pick is-included"><svg class="picon"><use href="#icon-martini"/></svg><div class="pname">Classic<br>Martini</div><div class="pbadge">Included</div></div>
+          <div class="pick is-included"><svg class="picon" aria-hidden="true"><use href="#icon-mule"/></svg><div class="pname">Moscow<br>Mule</div><div class="pbadge">Included</div></div>
+          <div class="pick is-included"><svg class="picon" aria-hidden="true"><use href="#icon-vodkatonic"/></svg><div class="pname">Vodka<br>Tonic</div><div class="pbadge">Included</div></div>
+          <div class="pick is-included"><svg class="picon" aria-hidden="true"><use href="#icon-oldfashioned"/></svg><div class="pname">Old<br>Fashioned</div><div class="pbadge">Included</div></div>
+          <div class="pick is-included"><svg class="picon" aria-hidden="true"><use href="#icon-rumcoke"/></svg><div class="pname">Rum<br>&amp; Coke</div><div class="pbadge">Included</div></div>
+          <div class="pick is-included"><svg class="picon" aria-hidden="true"><use href="#icon-martini"/></svg><div class="pname">Classic<br>Martini</div><div class="pbadge">Included</div></div>
         </div>
-        <div class="toggle-card" id="customToggle" tabindex="0" role="checkbox" aria-checked="false">
-          <div class="tc-box"><svg><use href="#icon-check"/></svg></div>
+        <div class="toggle-card" id="customToggle" tabindex="0" role="checkbox" aria-checked="false" aria-label="Add a Custom Cocktail, plus $250">
+          <div class="tc-box"><svg aria-hidden="true"><use href="#icon-check"/></svg></div>
           <div class="tc-body">
             <div class="row1"><h4>Add a Custom Cocktail</h4><span class="amt">+ $250</span></div>
             <p>We'll design one specialty drink for your event with Colin Cook.</p>
+            <label for="customNote" class="sr-only">Describe the custom cocktail you'd like</label>
             <textarea class="custom-note" id="customNote" placeholder="Tell us the flavor profile or spirit you'd like to build around..."></textarea>
           </div>
         </div>
@@ -254,7 +256,7 @@
       </div>
       <div class="quote-date" id="quoteDateDisplay">No date selected yet</div>
       <div class="quote-actions">
-        <button class="btn btn-primary btn-block" id="openRequest">Reserve This Date</button>
+        <button class="btn btn-primary btn-block" id="openRequest">Start Your Reservation</button>
         <a class="btn btn-ghost btn-block" href="tel:+19713737412">Call The Hotline</a>
       </div>
       <p class="quote-note">For events over 75 guests we typically recommend a second bartender. We'll confirm exact staffing, your deposit link, and any extra-hour pricing when we follow up.</p>
@@ -262,11 +264,11 @@
   </div>
 </main>
 
-<div class="form-modal" id="requestModal">
+<div class="form-modal" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle" aria-hidden="true">
   <div class="form-panel">
     <button class="form-close" id="closeModal" aria-label="Close">&times;</button>
     <div class="form-fields" id="formFields">
-      <h3>Reserve Your Date</h3>
+      <h3 id="requestModalTitle">Reserve Your Date</h3>
       <p class="fp-sub">This opens your email app with your selections and deposit pre-filled. We'll confirm availability and send a secure payment link for your deposit.</p>
       <form id="quoteForm">
         <div class="field"><label for="fName">Name</label><input id="fName" type="text" required></div>
@@ -277,8 +279,8 @@
         <button class="btn btn-primary btn-block" type="submit">Send Reservation Request</button>
       </form>
     </div>
-    <div class="form-success" id="formSuccess">
-      <svg><use href="#icon-check"/></svg>
+    <div class="form-success" id="formSuccess" aria-live="polite">
+      <svg aria-hidden="true"><use href="#icon-check"/></svg>
       <h3>Opening your email</h3>
       <p class="fp-sub">Your message is ready to send. We'll follow up with a deposit link to lock in your date. For anything urgent, call the hotline at (971) 373-7412.</p>
     </div>
@@ -309,6 +311,7 @@
     <div class="footer-bottom">
       <span>&copy; <span id="yr"></span> Bildabar Mobile Bar</span>
       <span>Portland, Oregon</span>
+      <span><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></span>
     </div>
   </div>
 </footer>

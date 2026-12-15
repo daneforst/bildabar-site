@@ -85,7 +85,7 @@
         '</label>';
       }).join('');
       return '<div class="spirit-card'+(sel.included?'':' is-off')+'" data-spirit="'+s.key+'">' +
-        '<div class="spirit-head'+(sel.included?' is-on':'')+'" data-spirit="'+s.key+'" role="checkbox" aria-checked="'+sel.included+'" tabindex="0">' +
+        '<div class="spirit-head'+(sel.included?' is-on':'')+'" data-spirit="'+s.key+'" role="checkbox" aria-checked="'+sel.included+'" aria-label="'+s.label+', on your bar" tabindex="0">' +
           '<div class="spirit-toggle"><svg width="14" height="14"><use href="assets/icons/sprite.svg#icon-check"/></svg></div>' +
           '<div class="spirit-icon"><svg><use href="assets/icons/sprite.svg#'+s.icon+'"/></svg></div>' +
           '<div class="spirit-name">'+s.label+'</div>' +
@@ -101,20 +101,31 @@
         state.spirits[key].included = !state.spirits[key].included;
         renderSpirits();
         updateQuote();
+        // Same re-render-destroys-focus issue as the radio options below.
+        var again = spiritListEl.querySelector('.spirit-head[data-spirit="'+key+'"]');
+        if (again) again.focus();
       }
       head.addEventListener('click', toggle);
       head.addEventListener('keydown', function(e){
         if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
       });
     });
-    spiritListEl.querySelectorAll('.spirit-opt').forEach(function(opt){
-      opt.addEventListener('click', function(e){
-        e.stopPropagation();
+    spiritListEl.querySelectorAll('.spirit-opt input').forEach(function(inp){
+      // Listen for 'change', not 'click': arrow-key cycling through a native
+      // radio group fires change without a click, so a click-only listener
+      // misses keyboard selection entirely.
+      inp.addEventListener('change', function(){
+        var opt = inp.closest('.spirit-opt');
         var key = opt.getAttribute('data-spirit');
         var idx = Number(opt.getAttribute('data-idx'));
         state.spirits[key].choice = idx;
         renderSpirits();
         updateQuote();
+        // Re-rendering replaces the DOM node the browser just moved focus
+        // to (e.g. via arrow-key cycling), so restore focus to its
+        // replacement or keyboard users lose their place entirely.
+        var again = spiritListEl.querySelector('.spirit-opt[data-spirit="'+key+'"][data-idx="'+idx+'"] input');
+        if (again) again.focus();
       });
     });
   }
@@ -265,17 +276,41 @@
     return lines.join('\n');
   }
 
-  document.getElementById('openRequest').addEventListener('click', function(){
+  var modalOpener = null;
+  function focusableIn(container){
+    return Array.prototype.slice.call(container.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(function(el){ return el.offsetParent !== null; });
+  }
+
+  document.getElementById('openRequest').addEventListener('click', function(e){
+    modalOpener = e.currentTarget;
     formFields.classList.remove('is-hidden');
     formSuccess.classList.remove('is-shown');
     document.getElementById('formDate').value = state.selectedDate ? formatDate(state.selectedDate) : 'Not selected yet';
     document.getElementById('formSummary').value = selectionSummary();
     modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    var first = focusableIn(modal)[0];
+    if (first) first.focus();
   });
-  function closeModal(){ modal.classList.remove('is-open'); }
+  function closeModal(){
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (modalOpener) modalOpener.focus();
+  }
   document.getElementById('closeModal').addEventListener('click', closeModal);
   modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if (!modal.classList.contains('is-open')) return;
+    if (e.key === 'Escape'){ closeModal(); return; }
+    if (e.key !== 'Tab') return;
+    var items = focusableIn(modal);
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
 
   document.getElementById('quoteForm').addEventListener('submit', function(e){
     e.preventDefault();
