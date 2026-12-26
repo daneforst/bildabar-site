@@ -9,6 +9,7 @@
   // Booked dates and the form address live in booking-config.js.
   var CONFIG = window.BILDABAR_BOOKING || {};
   var bookedDates = new Set(CONFIG.bookedDates || []);
+  var openDays = CONFIG.openDays || [0,1,2,3,4,5,6];
   var formEndpoint = CONFIG.formEndpoint || '';
 
   // Each category's base pour is what ships in every package at no charge.
@@ -217,6 +218,8 @@
         cls += ' is-past';
       } else if (bookedDates.has(ds)){
         cls += ' is-booked';
+      } else if (openDays.indexOf(d.getDay()) === -1){
+        cls += ' is-closed';
       } else {
         cls += ' is-open';
         attrs = ' data-date="'+ds+'" tabindex="0" role="button" aria-pressed="'+(state.selectedDate === ds)+'" aria-label="Select '+formatDate(ds)+'"';

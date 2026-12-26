@@ -873,7 +873,7 @@ section.about{
   color:var(--ink-dim);
 }
 .cal-day.is-empty{ visibility:hidden; }
-.cal-day.is-past{ color:var(--ink-faint); opacity:.4; }
+.cal-day.is-past, .cal-day.is-closed{ color:var(--ink-faint); opacity:.4; }
 .cal-day.is-open{
   cursor:pointer;
   border-color:var(--line-strong);
