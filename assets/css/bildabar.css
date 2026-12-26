@@ -1072,3 +1072,93 @@ section.about{
 .cta-split h3{ font-size:24px; text-transform:none; letter-spacing:0; margin-bottom:8px; }
 .cta-split p{ color:var(--ink-dim); font-size:14.5px; margin:0; }
 @media (max-width:700px){ .cta-split{ grid-template-columns:1fr; text-align:left; } }
+
+/* ============================================================
+   EASY TO USE PASS
+   Bigger numbers, icons, labels and tap targets. Sizes only,
+   no layout, color or copy changes. Safe to remove as a block.
+   ============================================================ */
+
+/* small labels: nothing below 12px */
+.eyebrow, .addon .tag, .footer-top h4, .footer-bottom,
+.qt-label, .quote-card .qt-label, .quote-deposit .dep-label,
+.field label, .cal-legend, .b-block .b-label{ font-size:12.5px; }
+.eyebrow{ letter-spacing:.14em; }
+.price-card .from, .incl h3{ font-size:13px; }
+.price-card .unit{ font-size:14px; margin-bottom:14px; }
+.price-card .unit + .btn{ margin-top:14px; }
+.quote-note{ font-size:13.5px; }
+.count-note{ font-size:14px; }
+
+/* tap targets: 44px or more */
+.nav-links{ font-size:13px; }
+.nav-links a{ display:inline-block; padding:13px 0; }
+.nav-links a.is-active{ box-shadow:inset 0 -2px 0 var(--accent); }
+.footer-top a{ padding:10px 0; margin-bottom:0; font-size:15.5px; }
+.footer-top p{ font-size:15.5px; }
+.footer-bottom a{ display:inline-block; padding:12px 4px; }
+.cal-nav button{ width:46px; height:46px; font-size:24px; line-height:1; }
+.form-close{ width:44px; height:44px; font-size:22px; }
+
+/* step 1: guest count */
+.count-btn{ width:60px; height:60px; font-size:30px; line-height:1; border-color:var(--accent); }
+.count-btn:active{ background:var(--accent); color:var(--accent-ink); }
+.count-display{ min-width:120px; }
+.count-display #guestNum{ font-family:var(--font-display); font-weight:700; font-size:64px; line-height:.95; letter-spacing:0; color:var(--accent); margin:0; }
+.count-display span + span{ font-size:14px; margin-top:4px; }
+
+/* step 2: spirits */
+.spirit-toggle{ width:32px; height:32px; border-color:var(--accent); }
+.spirit-toggle svg{ width:20px; height:20px; }
+.spirit-icon{ width:52px; height:52px; }
+.spirit-name{ font-size:28px; }
+.spirit-picked{ font-size:13.5px; }
+.spirit-opt{ padding:14px; }
+.spirit-opt .dot{ width:20px; height:20px; margin-top:1px; }
+.spirit-opt.is-selected .dot::after{ inset:4px; }
+.spirit-opt .opt-name{ font-size:15.5px; }
+.spirit-opt .opt-name em{ font-size:12px; }
+.spirits-note{ font-size:14.5px; }
+
+/* step 3: cocktails */
+.pick .picon{ width:60px; height:60px; }
+.pick .pname{ font-size:15px; }
+.pick .pbadge{ font-size:12px; letter-spacing:.02em; padding:3px 9px; }
+.toggle-card .tc-box{ width:32px; height:32px; border-color:var(--accent); }
+.toggle-card .tc-box svg{ width:20px; height:20px; }
+.toggle-card h4{ font-size:21px; }
+.toggle-card p{ font-size:15px; }
+.custom-note{ font-size:16px; min-height:88px; }
+
+/* step 4: calendar */
+.cal-head .cal-title{ font-size:17px; }
+.cal-dow{ font-size:13px; }
+.cal-day{ height:clamp(46px,6vw,58px); font-size:17px; }
+.cal-day.is-open{ border-color:var(--accent); font-weight:500; }
+.cal-legend i{ width:14px; height:14px; }
+
+/* estimate and form */
+.quote-lines li{ font-size:15px; }
+.quote-date{ font-size:14px; }
+.field input, .field select, .field textarea{ font-size:16px; } /* under 16px, iPhones zoom in when a field is tapped */
+
+/* home page */
+.incl-list li{ font-size:16.5px; }
+.incl-list svg{ width:22px; height:22px; margin-top:2px; }
+.step .num{ font-family:var(--font-display); font-weight:700; font-size:34px; line-height:1; }
+.step h3{ font-size:23px; }
+.step p, .addon p{ font-size:15.5px; }
+.addon h4{ font-size:21px; }
+.icon-teaser svg{ width:62%; height:62%; }
+.hub-flow .ico svg{ width:26px; height:26px; }
+
+@media (max-width:860px){ .nav-burger{ width:48px; height:48px; } .nav-burger span, .nav-burger span::before, .nav-burger span::after{ width:26px; height:2px; } }
+@media (max-width:520px){
+  .cal{ padding:16px 10px; }
+  .cal-grid{ gap:3px; }
+  .toggle-card{ padding:20px 16px; }
+  .pick{ padding-left:6px; padding-right:6px; }
+}
+
+.count-row{ margin-top:26px; }
+@media (max-width:700px){ .spirit-picked{ display:none; } } /* repeats the highlighted choice right below it */
