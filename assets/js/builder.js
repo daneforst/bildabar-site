@@ -1,5 +1,6 @@
 (function(){
-  var BASE_PRICE = 999;
+  var PRICING = (window.BILDABAR_BOOKING || {}).pricing ||
+    { base:999, includedGuests:20, perExtraGuest:45, secondBartenderAfter:50, secondBartender:250 };
   var ADDON_PRICE = 250;
   var DEPOSIT_RATE = 0.5;
 
@@ -44,7 +45,7 @@
   ];
 
   var state = {
-    guests: 60,
+    guests: PRICING.includedGuests,
     spirits: {}, // key -> { included: bool, choice: index }
     custom: false,
     customNote: '',
@@ -125,12 +126,23 @@
     });
   }
 
+  // The one place prices are worked out: the estimate, the deposit and the
+  // request that gets sent all read from here.
+  function priceLines(){
+    var lines = [{ label:'Base Package', amt: PRICING.base }];
+    var extra = Math.max(0, state.guests - PRICING.includedGuests);
+    if (extra) lines.push({ label: extra + ' Extra Guests', amt: extra * PRICING.perExtraGuest });
+    if (state.guests > PRICING.secondBartenderAfter) lines.push({ label:'Second Bartender', amt: PRICING.secondBartender });
+    if (isPremium()) lines.push({ label:'Premium Spirits', amt: ADDON_PRICE });
+    if (state.custom) lines.push({ label:'Custom Cocktail', amt: ADDON_PRICE });
+    return lines;
+  }
+  function totalOf(lines){ return lines.reduce(function(t,l){ return t + l.amt; }, 0); }
+
   function updateQuote(){
-    var lines = [{ label:'Base Package', amt: BASE_PRICE }];
-    var total = BASE_PRICE;
     var premium = isPremium();
-    if (premium){ lines.push({ label:'Premium Spirits', amt: ADDON_PRICE }); total += ADDON_PRICE; }
-    if (state.custom){ lines.push({ label:'Custom Cocktail', amt: ADDON_PRICE }); total += ADDON_PRICE; }
+    var lines = priceLines();
+    var total = totalOf(lines);
 
     document.getElementById('quoteTotal').textContent = money(total);
     var ul = document.getElementById('quoteLines');
@@ -150,9 +162,9 @@
       : 'No date selected yet';
 
     var note = document.getElementById('guestNote');
-    if (state.guests > 75){
-      note.textContent = 'Heads up, for a group this size we typically recommend a second bartender. We’ll confirm staffing in your follow-up.';
-    } else if (state.guests <= 20){
+    if (state.guests > PRICING.secondBartenderAfter){
+      note.textContent = 'A second bartender is included in your estimate for a group this size.';
+    } else if (state.guests <= PRICING.includedGuests){
       note.textContent = 'Nice and intimate. Comfortably covered by one bartender.';
     } else {
       note.textContent = 'A solid single-bartender crowd.';
@@ -268,19 +280,17 @@
   function selectionSummary(){
     var lines = [];
     lines.push(state.guests + ' guests');
-    lines.push('Base package ($999)');
     SPIRITS.forEach(function(s){
       var sel = state.spirits[s.key];
       if (!sel.included){ lines.push(s.label + ': not on the bar'); return; }
       var opt = s.options[sel.choice];
       lines.push(s.label + ': ' + opt.name + (opt.tier === 'premium' ? ' (premium)' : ''));
     });
-    if (isPremium()) lines.push('Premium Spirits upgrade (+$250)');
-    if (state.custom){
-      lines.push('Custom cocktail (+$250)' + (state.customNote ? ', ' + state.customNote : ''));
-    }
+    if (state.custom && state.customNote) lines.push('Custom cocktail notes: ' + state.customNote);
     if (state.selectedDate) lines.push('Requested date: ' + formatDate(state.selectedDate));
-    var total = BASE_PRICE + (isPremium()?ADDON_PRICE:0) + (state.custom?ADDON_PRICE:0);
+    var prices = priceLines();
+    var total = totalOf(prices);
+    prices.forEach(function(l){ lines.push(l.label + ': ' + money(l.amt)); });
     lines.push('Estimated total: ' + money(total));
     lines.push('Deposit to reserve (50%): ' + money(Math.round(total * DEPOSIT_RATE)));
     return lines.join('\n');
