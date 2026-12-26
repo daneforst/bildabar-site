@@ -3,19 +3,13 @@
   var ADDON_PRICE = 250;
   var DEPOSIT_RATE = 0.5;
 
-  // Sample availability data. Replace with a real source (shared calendar,
-  // booking sheet export, etc.) before this goes live — these dates are
-  // illustrative only.
   var today = new Date();
   today.setHours(0,0,0,0);
   function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-  function addDays(d,n){ var r = new Date(d); r.setDate(r.getDate()+n); return r; }
-  var bookedDates = new Set([
-    iso(addDays(today, 4)), iso(addDays(today, 5)), iso(addDays(today, 11)),
-    iso(addDays(today, 18)), iso(addDays(today, 19)), iso(addDays(today, 20)),
-    iso(addDays(today, 27)), iso(addDays(today, 34)), iso(addDays(today, 41)),
-    iso(addDays(today, 42))
-  ]);
+  // Booked dates and the form address live in booking-config.js.
+  var CONFIG = window.BILDABAR_BOOKING || {};
+  var bookedDates = new Set(CONFIG.bookedDates || []);
+  var formEndpoint = CONFIG.formEndpoint || '';
 
   // Each category's base pour is what ships in every package at no charge.
   // The other two are top-shelf swaps, placeholders until the real menu
@@ -193,6 +187,8 @@
   }
   customToggle.addEventListener('click', toggleCustom);
   customToggle.addEventListener('keydown', function(e){
+    // Ignore keys typed in the note field, or a space there switches this off.
+    if (e.target !== customToggle) return;
     if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleCustom(); }
   });
   document.getElementById('customNote').addEventListener('click', function(e){ e.stopPropagation(); });
@@ -205,6 +201,7 @@
   function renderCalendar(){
     var y = state.calMonth.getFullYear(), m = state.calMonth.getMonth();
     calTitle.textContent = MONTHS[m] + ' ' + y;
+    document.getElementById('calPrev').disabled = state.calMonth <= today;
     var firstDow = new Date(y, m, 1).getDay();
     var daysInMonth = new Date(y, m+1, 0).getDate();
 
@@ -222,7 +219,7 @@
         cls += ' is-booked';
       } else {
         cls += ' is-open';
-        attrs = ' data-date="'+ds+'" tabindex="0" role="button" aria-label="Select '+formatDate(ds)+'"';
+        attrs = ' data-date="'+ds+'" tabindex="0" role="button" aria-pressed="'+(state.selectedDate === ds)+'" aria-label="Select '+formatDate(ds)+'"';
       }
       if (state.selectedDate === ds){ cls += ' is-selected'; }
       html += '<div class="'+cls+'"'+attrs+'>'+day+'</div>';
@@ -234,6 +231,10 @@
         state.selectedDate = cell.getAttribute('data-date');
         renderCalendar();
         updateQuote();
+        document.getElementById('quoteDateDisplay').classList.remove('needs-date');
+        document.getElementById('cal').classList.remove('needs-date');
+        var again = calGrid.querySelector('.is-selected');
+        if (again) again.focus();
       });
       cell.addEventListener('keydown', function(e){
         if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); cell.click(); }
@@ -284,6 +285,16 @@
   }
 
   document.getElementById('openRequest').addEventListener('click', function(e){
+    // A reservation needs a date, so send them to the calendar first.
+    if (!state.selectedDate){
+      var cal = document.getElementById('cal');
+      cal.classList.add('needs-date');
+      document.getElementById('quoteDateDisplay').classList.add('needs-date');
+      cal.scrollIntoView({ block:'center' });
+      var open = calGrid.querySelector('.is-open') || document.getElementById('calNext');
+      open.focus({ preventScroll:true });
+      return;
+    }
     modalOpener = e.currentTarget;
     formFields.classList.remove('is-hidden');
     formSuccess.classList.remove('is-shown');
@@ -324,10 +335,39 @@
       'Phone: ' + phone + '\n\n' +
       selectionSummary()
     );
-    window.location.href = 'mailto:hello@bildabar.com?subject=' + subject + '&body=' + body;
-    formFields.classList.add('is-hidden');
-    formSuccess.classList.add('is-shown');
+    function showSuccess(sent){
+      if (sent){
+        formSuccess.querySelector('h3').textContent = 'Request sent';
+        formSuccess.querySelector('.fp-sub').textContent = 'We\u2019ll follow up with a deposit link to lock in your date. For anything urgent, call the hotline at (971) 373-7412.';
+      }
+      formFields.classList.add('is-hidden');
+      formSuccess.classList.add('is-shown');
+    }
+    function openEmail(){
+      window.location.href = 'mailto:hello@bildabar.com?subject=' + subject + '&body=' + body;
+      showSuccess(false);
+    }
+    if (!formEndpoint){ openEmail(); return; }
+
+    var submitBtn = e.target.querySelector('[type=submit]');
+    submitBtn.disabled = true;
+    fetch(formEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
+      body: JSON.stringify({
+        _subject: 'Bildabar date reservation, ' + name,
+        name: name, email: email, phone: phone,
+        date: state.selectedDate, selections: selectionSummary()
+      })
+    }).then(function(r){
+      if (!r.ok) throw new Error('form ' + r.status);
+      showSuccess(true);
+    }).catch(openEmail).then(function(){ submitBtn.disabled = false; });
   });
+
+  if (formEndpoint){
+    formFields.querySelector('.fp-sub').textContent = 'We\u2019ll confirm availability and send a secure payment link for your deposit.';
+  }
 
   renderSpirits();
   renderCalendar();

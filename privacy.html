@@ -88,7 +88,7 @@
     <p>Bildabar is a mobile cocktail bar service based in Portland, Oregon, serving clients in that area. This policy is written for a local Oregon/U.S. business. <mark>[If Bildabar ever markets to or regularly serves clients in the EU/UK or California, this policy needs an update for GDPR/CCPA-style requirements, that's outside what we've assumed here.]</mark></p>
 
     <h2>Information collected through the quote request form</h2>
-    <p>The "Build Your Bar" page lets you put together a quote and submit a request. When you submit it, the form opens your own email application with your name, email, phone number, event date, and selections pre-filled, it does not send anything to a server on our end. The email only reaches us once you personally send it from your own email client. We then have whatever is in that email, the same as any email you'd send us directly.</p>
+    <p>The "Build Your Bar" page lets you put together a quote and submit a request. When you submit it, your name, email, phone number, event date, and selections are sent to us through Formspree, a form service that receives and stores requests on our behalf. If that service can't be reached, the form opens your own email application with the same details pre-filled instead, and the email only reaches us once you personally send it.</p>
 
     <h2>Information collected through the Event Hub</h2>
     <p>Once you're a booked client, we set up a private Event Hub for your event. Guests you invite can:</p>
@@ -101,8 +101,8 @@
     <h2>What we don't do</h2>
     <ul>
       <li>We don't run analytics, advertising pixels, or tracking cookies on bildabar.com.</li>
-      <li>We don't process payments on the site itself. The "Start Your Reservation" flow sends us a request by email; any deposit is arranged and paid separately once we confirm your date, by a method we'll tell you about directly.</li>
-      <li>We don't share your information with third parties except the platform that runs the Event Hub (needed to run it) and <mark>[name the payment processor here once one is chosen, e.g. Stripe or Square]</mark> for an actual deposit payment.</li>
+      <li>We don't process payments on the site itself. The "Start Your Reservation" flow sends us a request; any deposit is arranged and paid separately once we confirm your date, by a method we'll tell you about directly.</li>
+      <li>We don't share your information with third parties except the platform that runs the Event Hub (needed to run it), Formspree (needed to receive your request), and <mark>[name the payment processor here once one is chosen, e.g. Stripe or Square]</mark> for an actual deposit payment.</li>
     </ul>
 
     <h2>How long we keep information</h2>
@@ -138,7 +138,7 @@
         <h4>Contact</h4>
         <p>Portland, OR</p>
         <a href="tel:+19713737412">(971) 373-7412</a>
-        <a href="mailto:hello@bildabar.com">hello@bildabar.com <span style="opacity:.5">&mdash; placeholder</span></a>
+        <a href="mailto:hello@bildabar.com">hello@bildabar.com</a>
       </div>
     </div>
     <div class="footer-bottom">
