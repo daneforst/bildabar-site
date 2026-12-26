@@ -1,6 +1,6 @@
 (function(){
   var PRICING = (window.BILDABAR_BOOKING || {}).pricing ||
-    { base:999, includedGuests:20, perExtraGuest:45, secondBartenderAfter:50, secondBartender:250, maxQuotedGuests:100 };
+    { base:1250, includedGuests:25, perExtraGuest:45, secondBartenderAfter:50, secondBartender:250, maxQuotedGuests:100 };
   var ADDON_PRICE = 250;
   var DEPOSIT_RATE = 0.5;
 

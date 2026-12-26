@@ -11,8 +11,8 @@ window.BILDABAR_BOOKING = {
   // Pricing, in dollars. If you change these, also update the wording on
   // index.html, build.html and terms.html, which mention the same numbers.
   pricing: {
-    base: 999,                 // base package
-    includedGuests: 20,        // guests covered by the base package
+    base: 1250,                // base package
+    includedGuests: 25,        // guests covered by the base package
     perExtraGuest: 45,         // each guest past that
     secondBartenderAfter: 50,  // more guests than this adds a second bartender
     secondBartender: 250,
