@@ -15,7 +15,8 @@ window.BILDABAR_BOOKING = {
     includedGuests: 20,        // guests covered by the base package
     perExtraGuest: 45,         // each guest past that
     secondBartenderAfter: 50,  // more guests than this adds a second bartender
-    secondBartender: 250
+    secondBartender: 250,
+    maxQuotedGuests: 100       // above this, no price: people are asked to call
   },
 
   // Web address from a form service (Formspree or similar) that accepts JSON.

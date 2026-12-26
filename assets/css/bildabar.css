@@ -959,6 +959,12 @@ section.about{
   border-radius:var(--radius-sm);
   margin-bottom:16px;
 }
+.quote-card.is-call .quote-lines,
+.quote-card.is-call .quote-deposit,
+.quote-card.is-call .quote-date,
+.quote-card.is-call .quote-note,
+.quote-card.is-call #openRequest{ display:none; }
+.quote-card.is-call .btn-ghost{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
 .quote-actions{ display:flex; flex-direction:column; gap:10px; }
 .quote-note{
   margin-top:16px;

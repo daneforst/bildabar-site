@@ -1,6 +1,6 @@
 (function(){
   var PRICING = (window.BILDABAR_BOOKING || {}).pricing ||
-    { base:999, includedGuests:20, perExtraGuest:45, secondBartenderAfter:50, secondBartender:250 };
+    { base:999, includedGuests:20, perExtraGuest:45, secondBartenderAfter:50, secondBartender:250, maxQuotedGuests:100 };
   var ADDON_PRICE = 250;
   var DEPOSIT_RATE = 0.5;
 
@@ -139,12 +139,20 @@
   }
   function totalOf(lines){ return lines.reduce(function(t,l){ return t + l.amt; }, 0); }
 
+  function isTooBig(){ return state.guests > PRICING.maxQuotedGuests; }
+  function showGuests(){
+    guestNumEl.textContent = isTooBig() ? PRICING.maxQuotedGuests + '+' : state.guests;
+  }
+
   function updateQuote(){
+    // Big events get no price or online request, just the hotline.
+    var big = isTooBig();
+    document.getElementById('quoteCard').classList.toggle('is-call', big);
     var premium = isPremium();
     var lines = priceLines();
     var total = totalOf(lines);
 
-    document.getElementById('quoteTotal').textContent = money(total);
+    document.getElementById('quoteTotal').textContent = big ? 'Call us' : money(total);
     var ul = document.getElementById('quoteLines');
     ul.innerHTML = lines.map(function(l){
       return '<li><b>'+l.label+'</b><span>'+money(l.amt)+'</span></li>';
@@ -162,7 +170,9 @@
       : 'No date selected yet';
 
     var note = document.getElementById('guestNote');
-    if (state.guests > PRICING.secondBartenderAfter){
+    if (big){
+      note.textContent = 'For more than ' + PRICING.maxQuotedGuests + ' guests, call the hotline and we\u2019ll put a quote together with you.';
+    } else if (state.guests > PRICING.secondBartenderAfter){
       note.textContent = 'A second bartender is included in your estimate for a group this size.';
     } else if (state.guests <= PRICING.includedGuests){
       note.textContent = 'Nice and intimate. Comfortably covered by one bartender.';
@@ -187,12 +197,12 @@
   var guestNumEl = document.getElementById('guestNum');
   document.getElementById('guestMinus').addEventListener('click', function(){
     state.guests = Math.max(10, state.guests - 5);
-    guestNumEl.textContent = state.guests;
+    showGuests();
     updateQuote();
   });
   document.getElementById('guestPlus').addEventListener('click', function(){
-    state.guests = Math.min(300, state.guests + 5);
-    guestNumEl.textContent = state.guests;
+    state.guests = Math.min(PRICING.maxQuotedGuests + 5, state.guests + 5);
+    showGuests();
     updateQuote();
   });
 
