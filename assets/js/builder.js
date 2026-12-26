@@ -165,6 +165,12 @@
     return d.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric', year:'numeric' });
   }
 
+  function formatTime(t){
+    if (!t) return 'Not given';
+    var p = t.split(':').map(Number);
+    return (p[0] % 12 || 12) + ':' + String(p[1]).padStart(2,'0') + (p[0] < 12 ? ' AM' : ' PM');
+  }
+
   // ---- guest count ----
   var guestNumEl = document.getElementById('guestNum');
   document.getElementById('guestMinus').addEventListener('click', function(){
@@ -331,11 +337,19 @@
     var name = document.getElementById('fName').value;
     var email = document.getElementById('fEmail').value;
     var phone = document.getElementById('fPhone').value;
+    var type = document.getElementById('fType').value;
+    var time = formatTime(document.getElementById('fTime').value);
+    var place = document.getElementById('fLocation').value;
+    var setting = document.getElementById('fSetting').value;
     var subject = encodeURIComponent('Bildabar date reservation, ' + name);
     var body = encodeURIComponent(
       'Name: ' + name + '\n' +
       'Email: ' + email + '\n' +
-      'Phone: ' + phone + '\n\n' +
+      'Phone: ' + phone + '\n' +
+      'Event type: ' + type + '\n' +
+      'Start time: ' + time + '\n' +
+      'Location: ' + place + '\n' +
+      'Setting: ' + setting + '\n\n' +
       selectionSummary()
     );
     function showSuccess(sent){
@@ -360,7 +374,9 @@
       body: JSON.stringify({
         _subject: 'Bildabar date reservation, ' + name,
         name: name, email: email, phone: phone,
-        date: state.selectedDate, selections: selectionSummary()
+        date: formatDate(state.selectedDate),
+        event_type: type, start_time: time, location: place, setting: setting,
+        selections: selectionSummary()
       })
     }).then(function(r){
       if (!r.ok) throw new Error('form ' + r.status);

@@ -1003,7 +1003,9 @@ section.about{
   color:var(--ink-faint);
   margin-bottom:8px;
 }
-.field input, .field textarea{
+.field-row{ display:grid; grid-template-columns:1fr 1fr; gap:0 14px; align-items:end; }
+@media (max-width:520px){ .field-row{ grid-template-columns:1fr; } }
+.field input, .field select, .field textarea{
   width:100%;
   background:var(--paper);
   border:1px solid var(--line-strong);
@@ -1012,7 +1014,7 @@ section.about{
   color:var(--ink);
   font-size:14.5px;
 }
-.field input:focus, .field textarea:focus{ outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+.field input:focus, .field select:focus, .field textarea:focus{ outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
 .field textarea{ min-height:84px; resize:vertical; }
 .form-close{
   position:absolute; top:18px; right:18px;

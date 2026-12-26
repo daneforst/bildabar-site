@@ -282,6 +282,12 @@
         <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" required></div>
         <div class="field"><label for="fPhone">Phone (for day-of text updates)</label><input id="fPhone" type="tel"></div>
         <div class="field"><label for="formDate">Event Date</label><input id="formDate" type="text" readonly></div>
+        <div class="field-row">
+          <div class="field"><label for="fType">Event Type</label><select id="fType" required><option value="">Choose one</option><option>Wedding</option><option>Backyard party</option><option>Company event</option><option>Other</option></select></div>
+          <div class="field"><label for="fTime">Start Time</label><input id="fTime" type="time"></div>
+        </div>
+        <div class="field"><label for="fLocation">Event Location (address, venue, or neighborhood)</label><input id="fLocation" type="text" required></div>
+        <div class="field"><label for="fSetting">Indoors Or Outdoors</label><select id="fSetting" required><option value="">Choose one</option><option>Indoors</option><option>Outdoors</option><option>Both</option><option>Not sure yet</option></select></div>
         <div class="field"><label for="formSummary">Your Selections</label><textarea id="formSummary" readonly></textarea></div>
         <button class="btn btn-primary btn-block" type="submit">Send Reservation Request</button>
       </form>
