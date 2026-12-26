@@ -141,7 +141,12 @@
 
   function isTooBig(){ return state.guests > PRICING.maxQuotedGuests; }
   function showGuests(){
-    guestNumEl.textContent = isTooBig() ? PRICING.maxQuotedGuests + '+' : state.guests;
+    var label = isTooBig() ? PRICING.maxQuotedGuests + '+' : String(state.guests);
+    guestNumEl.textContent = label;
+    guestSlide.value = state.guests;
+    guestSlide.setAttribute('aria-valuetext', label + ' guests');
+    // Fills the track up to the handle.
+    guestSlide.style.setProperty('--fill', (state.guests - guestSlide.min) / (guestSlide.max - guestSlide.min) * 100 + '%');
   }
 
   function updateQuote(){
@@ -195,6 +200,15 @@
 
   // ---- guest count ----
   var guestNumEl = document.getElementById('guestNum');
+  var guestSlide = document.getElementById('guestSlide');
+  // One step past the limit is the "call us" stop at the end of the slider.
+  guestSlide.max = PRICING.maxQuotedGuests + 5;
+  document.getElementById('guestMax').textContent = PRICING.maxQuotedGuests + '+';
+  guestSlide.addEventListener('input', function(){
+    state.guests = Number(guestSlide.value);
+    showGuests();
+    updateQuote();
+  });
   document.getElementById('guestMinus').addEventListener('click', function(){
     state.guests = Math.max(10, state.guests - 5);
     showGuests();
@@ -408,6 +422,7 @@
     formFields.querySelector('.fp-sub').textContent = 'We\u2019ll confirm availability and send a secure payment link for your deposit.';
   }
 
+  showGuests();
   renderSpirits();
   renderCalendar();
   updateQuote();

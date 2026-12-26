@@ -1162,3 +1162,28 @@ section.about{
 
 .count-row{ margin-top:26px; }
 @media (max-width:700px){ .spirit-picked{ display:none; } } /* repeats the highlighted choice right below it */
+
+/* guest slider */
+.count-slide{ max-width:480px; margin-top:18px; }
+.count-slide input{
+  -webkit-appearance:none; appearance:none;
+  display:block; width:100%; height:48px; margin:0;
+  background:transparent; cursor:pointer;
+  touch-action:pan-y; /* sideways drags move the slider, up and down still scrolls */
+}
+.count-slide input::-webkit-slider-runnable-track{
+  height:10px; border-radius:var(--radius-md); border:1px solid var(--accent);
+  background:linear-gradient(to right, var(--accent) var(--fill,0%), var(--paper-raise) var(--fill,0%));
+}
+.count-slide input::-webkit-slider-thumb{
+  -webkit-appearance:none; width:36px; height:36px; margin-top:-14px;
+  background:var(--accent); border:3px solid var(--paper);
+  border-radius:var(--radius-md); box-shadow:0 0 0 1px var(--accent);
+}
+.count-slide input::-moz-range-track{ height:8px; border-radius:var(--radius-md); border:1px solid var(--accent); background:var(--paper-raise); }
+.count-slide input::-moz-range-progress{ height:8px; border-radius:var(--radius-md); background:var(--accent); }
+.count-slide input::-moz-range-thumb{
+  width:30px; height:30px; background:var(--accent); border:3px solid var(--paper);
+  border-radius:var(--radius-md); box-shadow:0 0 0 1px var(--accent);
+}
+.count-ends{ display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:13px; color:var(--ink-dim); }
