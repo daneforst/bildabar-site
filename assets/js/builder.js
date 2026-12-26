@@ -139,6 +139,17 @@
   }
   function totalOf(lines){ return lines.reduce(function(t,l){ return t + l.amt; }, 0); }
 
+  // Phones and small screens: keeps the price and reserve button in reach
+  // until the full estimate card itself scrolls into view.
+  var priceBar = document.getElementById('priceBar');
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      var e = entries[entries.length - 1];
+      var below = !e.isIntersecting && e.boundingClientRect.top > 0;
+      priceBar.classList.toggle('is-shown', below);
+    }, { rootMargin:'0px 0px -120px 0px' }).observe(document.getElementById('quoteCard'));
+  }
+
   function isTooBig(){ return state.guests > PRICING.maxQuotedGuests; }
   function showGuests(){
     var label = isTooBig() ? PRICING.maxQuotedGuests + '+' : String(state.guests);
@@ -153,11 +164,14 @@
     // Big events get no price or online request, just the hotline.
     var big = isTooBig();
     document.getElementById('quoteCard').classList.toggle('is-call', big);
+    priceBar.classList.toggle('is-call', big);
     var premium = isPremium();
     var lines = priceLines();
     var total = totalOf(lines);
 
-    document.getElementById('quoteTotal').textContent = big ? 'Call us' : money(total);
+    var shown = big ? 'Call us' : money(total);
+    document.getElementById('quoteTotal').textContent = shown;
+    document.getElementById('barTotal').textContent = shown;
     var ul = document.getElementById('quoteLines');
     ul.innerHTML = lines.map(function(l){
       return '<li><b>'+l.label+'</b><span>'+money(l.amt)+'</span></li>';
@@ -327,7 +341,9 @@
     )).filter(function(el){ return el.offsetParent !== null; });
   }
 
-  document.getElementById('openRequest').addEventListener('click', function(e){
+  document.getElementById('openRequest').addEventListener('click', startRequest);
+  document.getElementById('barReserve').addEventListener('click', startRequest);
+  function startRequest(e){
     // A reservation needs a date, so send them to the calendar first.
     if (!state.selectedDate){
       var cal = document.getElementById('cal');
@@ -347,11 +363,11 @@
     modal.setAttribute('aria-hidden', 'false');
     var first = focusableIn(modal)[0];
     if (first) first.focus();
-  });
+  }
   function closeModal(){
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
-    if (modalOpener) modalOpener.focus();
+    if (modalOpener) modalOpener.focus({ preventScroll:true });
   }
   document.getElementById('closeModal').addEventListener('click', closeModal);
   modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
