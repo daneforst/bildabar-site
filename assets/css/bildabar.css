@@ -1230,3 +1230,10 @@ section.about{
   .lab-title{ order:1; margin-bottom:0; }
   .lab-tall{ order:3; aspect-ratio:4/5; }
 }
+.lab-grid-flip .lab-title{ margin-bottom:12px; }
+.lab-grid-flip .lab-aka{ margin-bottom:28px !important; }
+@media (max-width:760px){
+  .lab-grid-flip{ row-gap:0; }
+  .lab-grid-flip .lab-aka{ order:1; }
+  .lab-grid-flip .lab-tall{ margin-top:28px; }
+}
